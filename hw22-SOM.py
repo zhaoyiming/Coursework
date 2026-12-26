@@ -76,6 +76,7 @@ def som(data_mat, iterations, learning_rate=0.8):
 
 
 if __name__ == '__main__':
+    np.random.seed(42)
     start = time.process_time()
     data_mat = pd.read_csv("TSP100cities.tsp", sep=' ',
             names=['city', 'y', 'x'],

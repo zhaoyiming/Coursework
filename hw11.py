@@ -10,7 +10,7 @@ def greedy(distance):
 
     arrived = np.zeros(num)
     path = np.zeros(num + 1)
-    start = time.clock()
+    start = time.perf_counter()
     for i in range(num):  # arrived表示是否到达过此城市,初始化所有城市的到达标志为否
         arrived[i] = 0
     cost = 0  # cost表示总距离
@@ -34,7 +34,7 @@ def greedy(distance):
     cost = cost + distance[p][0]
 
     np.savetxt("data/hw11/hw11路径数据.txt", path+1, fmt='%01d')
-    end = time.clock()
+    end = time.perf_counter()
     atime = end - start
     return path, cost, atime
 

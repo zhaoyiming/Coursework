@@ -24,4 +24,4 @@ distances = load_data("TSP10cities.tsp")
 print(distances.shape)  # (10, 10)
 ```
 
-[读取器](load_data.py)按全部三列计算距离，包含第一列城市编号。比较平面路径前请确认距离定义。贪心脚本使用的 `time.clock()` 从 Python 3.8 起已移除。
+[读取器](load_data.py)按全部三列计算距离，包含第一列城市编号。比较平面路径前请确认距离定义。运行 `python hw11.py` 验证确定性的贪心路径。模拟退火和 SOM 示例固定种子 42。若要保留归档路线和图表，请在副本中运行。

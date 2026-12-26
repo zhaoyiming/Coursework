@@ -35,6 +35,8 @@ def plot():
 
 
 if __name__ == '__main__':
+    np.random.seed(42)
+    random.seed(42)
     path = list(range(num_city))
     dis = new_dis(dist, path)
     t_current = initial_t

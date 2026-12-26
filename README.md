@@ -24,4 +24,4 @@ distances = load_data("TSP10cities.tsp")
 print(distances.shape)  # (10, 10)
 ```
 
-The [loader](load_data.py) computes distances over all three columns, including the first column of IDs. Check this convention before comparing planar routes. The greedy script uses `time.clock()`, removed in Python 3.8.
+The [loader](load_data.py) computes distances over all three columns, including the first column of IDs. Check this convention before comparing planar routes. Run `python hw11.py` for a deterministic greedy route. The annealing and SOM examples set seed 42 at startup. Run in a copy if you need to preserve the archived routes and plots.
