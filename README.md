@@ -1,6 +1,27 @@
-# TSP
-Use Greedy, Dynamic Programming, Branch and Bound, Simulated Annealing and SOM solve Travelling Salesman Problem  
-使用贪心算法、动态规划、分支限界法、模拟退火以及自组织映射神经网络解决旅行商问题  
-hw11,hw12,hw13 -> Greedy, Dynamic Programming, Branch and Bound  
-hw21-> Simulated Annealing   
-hw22-> SOM  
+# Traveling salesman problem
+
+**English** · [简体中文](README_zh.md)
+
+Compare five solvers on the [10-city](TSP10cities.tsp) and [100-city](TSP100cities.tsp) inputs. The repository includes saved routes and convergence curves.
+
+| Simulated annealing | Self-organizing map |
+| --- | --- |
+| ![SA](data/hw21-SA/hw21-SA收敛曲线-100.png) | ![SOM](data/hw22-SOM/hw22-SOM收敛曲线-100.png) |
+
+| Topic | Files |
+| --- | --- |
+| Greedy | [hw11.py](hw11.py) · [data/hw11](data/hw11/) |
+| Dynamic programming | [hw12.py](hw12.py) · [data/hw12](data/hw12/) |
+| Branch and bound | [hw13.py](hw13.py) · [data/hw13](data/hw13/) |
+| Simulated annealing | [hw21-SA.py](hw21-SA.py) · [data/hw21-SA](data/hw21-SA/) |
+| Self-organizing map | [hw22-SOM.py](hw22-SOM.py) · [data/hw22-SOM](data/hw22-SOM/) |
+
+## Inspect the distance matrix
+
+```python
+from load_data import load_data
+distances = load_data("TSP10cities.tsp")
+print(distances.shape)  # (10, 10)
+```
+
+The [loader](load_data.py) computes distances over all three columns, including the first column of IDs. Check this convention before comparing planar routes. The greedy script uses `time.clock()`, removed in Python 3.8.
