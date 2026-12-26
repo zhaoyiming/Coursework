@@ -1,3 +1,4 @@
+from pathlib import Path
 import cv2 as cv
 import numpy as np
 
@@ -28,11 +29,14 @@ def twinlinearrorate(img, w, h, sita, xr, yr):
             p34 = p3 + (tx - ix) * (p4 - p3)
 
             new[y][x] = p12 + (ty - iy) * (p34 - p12)
-    cv.imwrite("twinrotate.jpg", new)
+    dest = Path(__file__).resolve().parent / "outputs"
+    dest.mkdir(exist_ok=True)
+    if not cv.imwrite(str(dest / "twinrotate.jpg"), new):
+        raise OSError("Could not write twinrotate.jpg")
 
 
 if __name__ == '__main__':
-    img = cv.imread("1.jpg", cv.IMREAD_GRAYSCALE)
+    img = cv.imread(str(Path(__file__).resolve().with_name("1.jpg")), cv.IMREAD_GRAYSCALE)
     h, w = img.shape[:2]
     center1 = h / 2
     center2 = w / 2

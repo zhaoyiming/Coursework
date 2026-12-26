@@ -1,3 +1,4 @@
+from pathlib import Path
 import cv2 as cv
 import numpy as np
 
@@ -54,17 +55,13 @@ def thre_bin(gray_image, threshold=100):
 
 
 if __name__ == '__main__':
-    new = cv.imread("1.jpg", cv.IMREAD_GRAYSCALE)
+    new = cv.imread(str(Path(__file__).resolve().with_name("1.jpg")), cv.IMREAD_GRAYSCALE)
 
     new = 255 - new
     new = thre_bin(new)
     new = erode_bin_image(new, kernel)
     new =dilate_bin_image(new, kernel2)
-    cv.imwrite("erosion2_expand.jpg", new)
-
-
-
-
-
-
-
+    dest = Path(__file__).resolve().parent / "outputs"
+    dest.mkdir(exist_ok=True)
+    if not cv.imwrite(str(dest / "erosion2_expand.jpg"), new):
+        raise OSError("Could not write erosion2_expand.jpg")

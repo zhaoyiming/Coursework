@@ -14,4 +14,4 @@
 | 一维索引 | [onedimension.py](onedimension.py) · [onedim.jpg](onedim.jpg) |
 | 二值形态学 | [erosionandexpand.py](erosionandexpand.py) · [erosion2_expand.jpg](erosion2_expand.jpg) |
 
-脚本从工作目录读取 `1.jpg` 并写入固定文件名。如需保留已有示例，请在副本中运行。
+脚本读取源码旁的 `1.jpg`，将新结果写到 `outputs/`，保留以上示例。

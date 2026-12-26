@@ -14,4 +14,4 @@ See how interpolation changes an image during rotation and how erosion and dilat
 | One-dimensional indexing | [onedimension.py](onedimension.py) · [onedim.jpg](onedim.jpg) |
 | Binary morphology | [erosionandexpand.py](erosionandexpand.py) · [erosion2_expand.jpg](erosion2_expand.jpg) |
 
-The scripts read `1.jpg` from the working directory and write to fixed filenames. Use a copy to preserve the saved examples.
+The scripts load `1.jpg` beside the source and write to `outputs/`. The example images above stay unchanged.

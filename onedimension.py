@@ -1,3 +1,4 @@
+from pathlib import Path
 import cv2 as cv
 import numpy as np
 
@@ -14,8 +15,8 @@ def twinlinearrorate(img, w, h, sita, xr, yr):
         for x in range(0, w):
             tx = (x - xr) * cossita - (y - yr) * sinsita + xr
             ty = (y - yr) * cossita + (x - xr) * sinsita + yr
-            ix = np.ceil(tx).astype(np.int)
-            iy = np.ceil(ty).astype(np.int)
+            ix = np.ceil(tx).astype(int)
+            iy = np.ceil(ty).astype(int)
             if (ix < 0) | (ix > w - 2) | (iy < 0) | (iy > h - 2):
                 continue
 
@@ -29,14 +30,15 @@ def twinlinearrorate(img, w, h, sita, xr, yr):
 
             new[y*w+x] = p12 + (ty - iy) * (p34 - p12)
 
-    cv.imwrite("onedim.jpg", new.reshape(h, w))
+    dest = Path(__file__).resolve().parent / "outputs"
+    dest.mkdir(exist_ok=True)
+    if not cv.imwrite(str(dest / "onedim.jpg"), new.reshape(h, w)):
+        raise OSError("Could not write onedim.jpg")
 
 
 if __name__ == '__main__':
-    img = cv.imread("1.jpg", cv.IMREAD_GRAYSCALE)
+    img = cv.imread(str(Path(__file__).resolve().with_name("1.jpg")), cv.IMREAD_GRAYSCALE)
     h, w = img.shape[:2]
     print("图片宽高?:", h, w)
     angle = 30
     twinlinearrorate(img, w, h, angle, 70, 70)
-
-
