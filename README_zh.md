@@ -20,3 +20,5 @@ runghc SATbytableau.hs
 ```
 
 Python 练习独立于 Haskell 程序。[EL.py](EL.py) 中包含存在限制和合取的示例。
+
+使用 GHC 9.x 工具链时，先以 `ghc --version`、`ghc-pkg latest haskeline` 和 `ghc-pkg latest parsec` 检查依赖。执行 `ghc -fno-code SATbytableau.hs` 可做类型检查，无需生成可执行文件。

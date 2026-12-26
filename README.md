@@ -20,3 +20,5 @@ runghc SATbytableau.hs
 ```
 
 The Python exercise is independent. Read [EL.py](EL.py) for examples of existential restrictions and conjunctions.
+
+For a GHC 9.x toolchain, use `ghc --version`, `ghc-pkg latest haskeline` and `ghc-pkg latest parsec` to check the prerequisites. Run `ghc -fno-code SATbytableau.hs` to type-check without building an executable.
