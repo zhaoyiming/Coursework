@@ -17,4 +17,4 @@ Compare handwritten digits with printed letters using a small CNN and a LeNet-5 
 
 <p align="center"><img src="result.png" alt="Training and validation loss and accuracy" width="490"></p>
 
-These scripts predate current framework APIs. Create a separate environment and check the dataset paths in the selected script. In particular, the PyTorch loader splits Windows paths to infer class labels.
+Use separate environments for the TensorFlow 1.x and Keras 2.x examples and for PyTorch with torchvision, Pillow and scikit-learn. MNIST comes from the legacy loader. The notMNIST loader reads each letter from its parent directory in `notMNIST_small/`. Keep virtual environments outside Git.

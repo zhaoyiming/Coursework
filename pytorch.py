@@ -21,7 +21,7 @@ class NotMinstDataset(Dataset):
         for root, sub_folders, files in os.walk(file_dir):
             for name in files:
                 self.imgs.append(os.path.join(root, name))
-                labels.append(root.split("\\")[1])
+                labels.append(os.path.basename(os.path.normpath(root)))
         le = preprocessing.LabelEncoder()
         self.targets = le.fit_transform(labels)
         self.targets = torch.as_tensor(self.targets)
