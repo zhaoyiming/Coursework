@@ -22,6 +22,8 @@ autoencoder.load_weights("data/autocoder.hdf5")
 
 y_pred = autoencoder.predict(X_test)
 
+import os
+os.makedirs("data", exist_ok=True)
 np.savetxt('data/expected.txt', X_test)
 np.savetxt('data/predicted.txt', y_pred)
 autoencoder.compile(optimizer='adadelta', loss='binary_crossentropy', metrics=['accuracy'])

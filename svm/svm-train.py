@@ -17,7 +17,6 @@ cnn.compile(loss='squared_hinge',
               optimizer='adadelta',
               metrics=['accuracy'])
 cnn.fit(X_train, Y_train, nb_epoch=10, validation_split=0.2)
+import os
+os.makedirs("data", exist_ok=True)
 cnn.save("data/svm.hdf5")
-
-
-

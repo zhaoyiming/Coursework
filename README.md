@@ -14,4 +14,4 @@ MNIST exercises that express traditional classifiers and recurrent networks usin
 
 ## Reading the examples
 
-Open [lr_train.py](lr/lr_train.py) and [lr_test.py](lr/lr_test.py) together. The trainer maps 784 pixel values to 10 classes. It uses the legacy TensorFlow MNIST loader, Keras and paths relative to `lr/`. Create the output directory before saving weights.
+Open [lr_train.py](lr/lr_train.py) and [lr_test.py](lr/lr_test.py) together. The trainer maps 784 pixel values to 10 classes. It uses the legacy TensorFlow MNIST loader, Keras and paths relative to `lr/`. Use an isolated legacy Python 3.7 environment with TensorFlow 1.15 and Keras 2.2.4. The training examples create `data/` before saving. Run each script from its own directory.

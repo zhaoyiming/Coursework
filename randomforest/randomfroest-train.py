@@ -57,6 +57,8 @@ for i in range(1, num_steps + 1):
         # pre = sess.run(predict, feed_dict={X: batch_x, Y: batch_y})
 
         print('Step %i, Loss: %f, Acc: %f' % (i, l/i, acc))
+        import os
+        os.makedirs("data", exist_ok=True)
         saver.save(sess, "data/rf.ckpt")
 
 # # Test Model

@@ -20,6 +20,8 @@ model.load_weights("data/lstm.hdf5")
 
 y_pred = model.predict_classes(X_test)
 y_test = np.argmax(Y_test, axis=1)
+import os
+os.makedirs("data", exist_ok=True)
 np.savetxt('data/expected.txt', y_test, fmt='%01d')
 np.savetxt('data/predicted.txt', y_pred, fmt='%01d')
 model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=['accuracy'])

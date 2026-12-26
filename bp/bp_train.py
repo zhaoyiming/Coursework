@@ -13,4 +13,6 @@ cnn.add(Dense(10, activation="sigmoid"))
 
 cnn.compile(loss="categorical_crossentropy", optimizer="adam",metrics=['accuracy'])
 cnn.fit(X_train, Y_train, nb_epoch=10, validation_split=0.2)
+import os
+os.makedirs("data", exist_ok=True)
 cnn.save("data/all.hdf5")

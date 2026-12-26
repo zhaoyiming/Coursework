@@ -22,4 +22,6 @@ model.add(Activation('softmax'))
 
 model.compile(loss="categorical_crossentropy", optimizer="adam",metrics=['accuracy'])
 model.fit(X_train, Y_train, nb_epoch=10, validation_split=0.2)
+import os
+os.makedirs("data", exist_ok=True)
 model.save("data/gru.hdf5")

@@ -19,6 +19,8 @@ with tf.Session() as sess:
     Y = graph.get_tensor_by_name("Y:0")
     feed_dict = {X: batch_x, Y: batch_y}
     predict = graph.get_tensor_by_name("pre:0")
+    import os
+    os.makedirs("data", exist_ok=True)
     np.savetxt('data/expected.txt', batch_y, fmt='%01d')
     np.savetxt('data/predicted.txt', sess.run(predict, feed_dict), fmt='%01d')
     op_to_restore = graph.get_tensor_by_name("acc:0")

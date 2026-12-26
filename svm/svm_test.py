@@ -18,6 +18,8 @@ cnn.load_weights("data/svm.hdf5")
 
 y_pred = cnn.predict_classes(X_test)
 y_test = np.argmax(Y_test, axis=1)
+import os
+os.makedirs("data", exist_ok=True)
 np.savetxt('data/expected.txt', y_test, fmt='%01d')
 np.savetxt('data/predicted.txt', y_pred, fmt='%01d')
 cnn.compile(loss='squared_hinge',
@@ -26,5 +28,3 @@ cnn.compile(loss='squared_hinge',
 
 loss, accuracy = cnn.evaluate(X_test, Y_test)
 print("\nLoss: %.2f, Accuracy: %.2f%%" % (loss, accuracy * 100))
-
-

@@ -14,4 +14,4 @@
 
 ## 阅读示例
 
-可对照阅读 [lr_train.py](lr/lr_train.py) 和 [lr_test.py](lr/lr_test.py)。训练脚本将 784 个像素值映射到 10 个类别，使用早期 TensorFlow MNIST 加载器、Keras 及相对 `lr/` 的路径。保存模型前先创建输出目录。
+可对照阅读 [lr_train.py](lr/lr_train.py) 和 [lr_test.py](lr/lr_test.py)。训练脚本将 784 个像素值映射到 10 个类别，使用早期 TensorFlow MNIST 加载器、Keras 及相对 `lr/` 的路径。建议使用 Python 3.7、TensorFlow 1.15 与 Keras 2.2.4 的独立旧环境。请在各示例自己的目录中运行，保存前自动创建 `data/`。

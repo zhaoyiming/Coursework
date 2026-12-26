@@ -28,4 +28,6 @@ autoencoder.fit(X_train, X_train,
                 batch_size=256,
                 shuffle=True,
                 validation_data=(X_test, X_test))
+import os
+os.makedirs("data", exist_ok=True)
 autoencoder.save("data/autocoder.hdf5")
