@@ -1,8 +1,20 @@
-# CNN_Mnist_NotMnist
-A CNN demo  
-Dataset: Mnist, NotMnist   
-Network Structure: Simple CNN, LeNet5  
-Frame:Keras, TF1, Pytorch  
-This project also include a Hyperas demo 
+# CNNs on MNIST and notMNIST
 
+**English** · [简体中文](README_zh.md)
 
+Compare handwritten digits with printed letters using a small CNN and a LeNet-5 variant. The examples cover TensorFlow 1.x, Keras and PyTorch.
+
+[MNIST digits](mnist/)　·　[notMNIST letters](notMNIST_small/)　·　[Data loader](inputminst.py)
+
+| Topic | Files |
+| --- | --- |
+| Simple CNN | [cnn_simpledemo.py](cnn_simpledemo.py) |
+| LeNet-5 | [cnn_LeNet5.py](cnn_LeNet5.py) |
+| Framework examples | [Keras](keras.py) · [PyTorch](pytorch.py) |
+| Hyperparameter search | [Hyperas](hyperas_sample.py) |
+
+## Example learning curves
+
+<p align="center"><img src="result.png" alt="Training and validation loss and accuracy" width="490"></p>
+
+These scripts predate current framework APIs. Create a separate environment and check the dataset paths in the selected script. In particular, the PyTorch loader splits Windows paths to infer class labels.
