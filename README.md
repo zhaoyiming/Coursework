@@ -23,3 +23,7 @@ ex1
 ```
 
 Run from the exercise directory so relative data paths resolve. The separate [multi-variable example](machine-learning-ex1/ex1/ex1_multi.m) extends the same exercise.
+
+## Course materials
+
+The solutions document past coursework. The eight exercise PDFs and supplied datasets remain subject to their original course terms. The BSD notices under `lib/jsonlab/` cover that library only. Obtain the exercises through the course and follow its collaboration and redistribution rules.
